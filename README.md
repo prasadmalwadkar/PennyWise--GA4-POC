@@ -18,7 +18,7 @@ A minimal personal finance dashboard that demonstrates **end-to-end Google Analy
 ## Preview
 
 ![PennyWise dashboard overview](assets/screenshots/dashboard.png)
-*Replace with your homepage screenshot after loading `http://localhost:8000`.*
+Open `http://localhost:8000` and interact with the three cards (Sign In, Log Expense, Go Premium).
 
 ---
 
@@ -64,10 +64,8 @@ python3 -m http.server 8000
 npx serve .
 ```
 
-Open `http://localhost:8000` and interact with the three cards (Sign In, Log Expense, Go Premium).
-
 ![GA4 Realtime overview](assets/screenshots/realtime_OV_GA.png)
-*Replace with a screenshot from GA4 Realtime report after triggering events.*
+GA4 Realtime view after triggering dashboard events.
 
 ### 2. Verify Events in GA4 DebugView
 
@@ -75,7 +73,7 @@ Open `http://localhost:8000` and interact with the three cards (Sign In, Log Exp
 2. Events (`login`, `log_expense`, `purchase`) appear in real-time because `debug_mode: true` is set in the config.
 
 ![GA4 DebugView timeline](assets/screenshots/Debugmode.png)
-*Replace with a screenshot showing all three events in DebugView.*
+DebugView timeline showing `login`, `log_expense`, and `purchase`.
 
 ### 3. Run the BigQuery SQL
 
@@ -89,7 +87,7 @@ bq query --use_legacy_sql=false < sql/02_flatten_events.sql
 ```
 
 ![BigQuery flattened results](assets/screenshots/GA_query.png)
-*Replace with query result rows from `02_flatten_events.sql`.*
+Flattened query output from `sql/02_flatten_events.sql`.
 
 ---
 
