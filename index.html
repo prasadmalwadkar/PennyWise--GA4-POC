@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PennyWise — Personal Finance Dashboard</title>
+
+  <!-- GA4 gtag.js -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX', { debug_mode: true });
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a2e;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      background: linear-gradient(135deg, #0f3460, #16213e);
+      color: #fff;
+      padding: 1.5rem 2rem;
+      text-align: center;
+    }
+
+    header h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: 0.5px; }
+    header p  { margin-top: 0.35rem; font-size: 0.9rem; opacity: 0.8; }
+
+    main {
+      width: 100%;
+      max-width: 900px;
+      padding: 2rem 1rem;
+      flex: 1;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); }
+    .card .icon { font-size: 2.25rem; margin-bottom: 0.75rem; }
+    .card h2 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .card p  { font-size: 0.8rem; color: #666; margin-bottom: 1.25rem; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.25rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, opacity 0.2s ease;
+      width: 100%;
+    }
+
+    .btn:disabled { opacity: 0.5; cursor: default; }
+
+    .btn-login   { background: #533483; color: #fff; }
+    .btn-login:hover:not(:disabled) { background: #3f2768; }
+
+    .btn-expense { background: #e94560; color: #fff; }
+    .btn-expense:hover:not(:disabled) { background: #c73a52; }
+
+    .btn-purchase { background: #0f3460; color: #fff; }
+    .btn-purchase:hover:not(:disabled) { background: #0a2540; }
+
+    .signed-in-label {
+      font-size: 0.8rem;
+      color: #2ecc71;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    /* Form elements */
+    .form-group { width: 100%; margin-bottom: 0.75rem; text-align: left; }
+    .form-group label { display: block; font-size: 0.75rem; font-weight: 600; margin-bottom: 0.3rem; color: #444; }
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      background: #fafafa;
+    }
+    .form-group select:focus,
+    .form-group input:focus { outline: none; border-color: #e94560; }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.75rem;
+      color: #999;
+    }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .toast {
+      background: #16213e;
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: toast-in 0.3s ease forwards, toast-out 0.3s ease 2.5s forwards;
+    }
+
+    @keyframes toast-in  { to { opacity: 1; transform: translateY(0); } }
+    @keyframes toast-out { to { opacity: 0; transform: translateY(10px); } }
+
+    @media (max-width: 700px) {
+      .card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>PennyWise</h1>
+    <p>Personal finance dashboard &mdash; GA4 Analytics Playground</p>
+  </header>
+
+  <main>
+    <div class="card-grid">
+
+      <!-- Login Card -->
+      <div class="card">
+        <div class="icon">🔐</div>
+        <h2>Account Login</h2>
+        <p>Simulate a user sign-in to set identity and user properties.</p>
+        <button id="btn-login" class="btn btn-login">Sign In</button>
+        <div id="login-status"></div>
+      </div>
+
+      <!-- Log Expense Card -->
+      <div class="card">
+        <div class="icon">🛒</div>
+        <h2>Log Expense</h2>
+        <p>Record a purchase with category and amount.</p>
+        <form id="expense-form" autocomplete="off">
+          <div class="form-group">
+            <label for="expense-category">Category</label>
+            <select id="expense-category">
+              <option value="Groceries">Groceries</option>
+              <option value="Dining">Dining</option>
+              <option value="Transport">Transport</option>
+              <option value="Entertainment">Entertainment</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="expense-amount">Amount ($)</label>
+            <input id="expense-amount" type="number" min="1" step="1" value="50" required>
+          </div>
+          <button type="submit" class="btn btn-expense">Log Expense</button>
+        </form>
+      </div>
+
+      <!-- Premium Upgrade Card -->
+      <div class="card">
+        <div class="icon">⭐</div>
+        <h2>Go Premium</h2>
+        <p>Simulate upgrading to PennyWise Premium for $9.99.</p>
+        <button id="btn-purchase" class="btn btn-purchase">Upgrade to Premium &mdash; $9.99</button>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="toast-container"></div>
+
+  <footer>
+    &copy; 2026 PennyWise &middot; GA4 Analytics Playground &middot; debug_mode: true
+  </footer>
+
+  <script src="js/tracking.js"></script>
+</body>
+</html>
